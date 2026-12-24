@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gleiswerk – Achterbahn-Simulator</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<title>Achterbahn Sim</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;800&family=Anton&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#102a43;--panel:#163a5c;--line:#2c5780;--text:#eef5fb;--mute:#a7c1d8;--sun:#ffc53d;--coral:#ff5d4a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -18,7 +18,7 @@ button.on{background:var(--sun);color:var(--ink);border-color:var(--sun)}
 #drawbar{display:flex;gap:6px}
 #drawbar label{flex:1;display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:0 10px;white-space:nowrap}
 #sheet{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:6px}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#tabs button{font-size:15px;padding:4px}
 .page{display:none;max-height:28vh;overflow-y:auto;padding-top:8px;touch-action:pan-y}.page.show{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
 .row{display:grid;grid-template-columns:66px 44px 1fr 44px 38px;align-items:center;gap:4px;margin:3px 0;color:var(--mute)}
@@ -39,32 +39,77 @@ body.menu #dock,body.menu #top1{visibility:hidden}
 #start .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #go{min-height:58px;font-size:24px;background:var(--coral);border-color:var(--coral);color:#fff}
 #start button:disabled{opacity:.4}
+.tname{width:100%;min-height:44px;margin-bottom:8px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--ink);color:var(--text);font:600 17px Barlow,sans-serif;text-align:center;-webkit-user-select:text;user-select:text}
+#start .tname{margin:0}
+input[type=number]{width:100%;min-height:44px;background:var(--ink);color:var(--text);border:2px solid var(--line);border-radius:10px;text-align:center;font:600 17px Barlow,sans-serif;-webkit-user-select:text;user-select:text}
+#film{position:fixed;inset:0;z-index:10;background:#000;display:none;flex-direction:column;justify-content:center;align-items:center;gap:12px}#filmc{width:100%;max-height:75vh;object-fit:contain}#film>div{display:flex;gap:8px}#filmsave{display:none}
+#hud button{width:100%;margin-top:4px}
+#nolimit.on{background:var(--coral);border-color:var(--coral);color:#fff}
+#logo{width:100%;height:auto}
+#cambar{display:none;gap:6px;overflow-x:auto;touch-action:pan-x;padding-bottom:2px}#cambar button{flex:0 0 auto}
+#pad{display:none;grid-template-columns:repeat(3,80px);gap:6px;justify-content:center}#pad button{touch-action:none;-webkit-touch-callout:none}
+#hud{left:8px;right:8px;width:auto;max-width:420px;margin:auto;grid-template-columns:96px 1fr 52px;align-items:center;gap:8px;padding:6px 10px;font-size:13px;background:#163a5cd9;pointer-events:none}
+#gm{width:52px;height:52px;margin:0}
+#msg{top:calc(140px + env(safe-area-inset-top,0px));font-size:14px}
+#ridebar{display:none;grid-template-columns:repeat(3,1fr);gap:6px}
+#tabs button{font-size:14px;padding:4px 2px;overflow:hidden}
+#pad{grid-template-columns:repeat(3,minmax(0,96px))}#pad button{min-height:40px}
+@media (orientation:landscape) and (max-height:520px),(min-width:900px){
+#dock{left:8px;right:auto;width:340px;margin:0}
+#top1,#hud,#msg{left:356px}#msg{left:calc(50% + 174px)}
+.page{max-height:calc(100vh - 230px)}
+#hud{margin:0 auto}
+#pad{gap:4px}#pad button{min-height:34px}
+}
+#filmc{aspect-ratio:16/9;height:auto}#film>div{width:100%;justify-content:center;padding:0 8px}
+#top1{display:flex;gap:8px;align-items:center;max-width:640px}#top1 button{flex:0 0 auto}#title{flex:1;min-width:0;text-align:center;font:600 18px 'Barlow Condensed',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#c1{background:var(--coral);border-color:var(--coral);color:#fff}#c0{display:none}
+body.ride #menu,body.ride #c1,body.ride #top{display:none}body.ride #c0{display:block}
+#top{position:fixed;right:8px;top:calc(60px + env(safe-area-inset-top,0px))}
+#mission{display:none;position:fixed;left:8px;right:130px;top:calc(60px + env(safe-area-inset-top,0px));background:var(--sun);color:var(--ink);border-radius:10px;padding:4px 4px 4px 10px;align-items:center;gap:6px;font-weight:600;font-size:13px}#mission span{flex:1}
+body.ride #mission{display:none!important}
+#tabs{grid-template-columns:repeat(3,1fr)!important}#c3{display:none!important}#tabs button{font-size:17px!important}
+.page{max-height:32vh}.hint{color:var(--mute);font-size:13px;margin-bottom:6px}
+h3{font:600 16px 'Barlow Condensed',sans-serif;color:var(--sun);margin:10px 0 4px}
+#drawbar{margin-bottom:6px}
+.view{display:none;gap:10px}.view.show{display:grid}.view .big{min-height:58px;font-size:23px;background:var(--coral);border-color:var(--coral);color:#fff}
+@media (orientation:landscape) and (max-height:520px),(min-width:900px){#top1,#mission{left:356px}#mission{right:140px}.page{max-height:calc(100vh - 190px)}}
+body.menu #mission,body.menu #top{visibility:hidden}
 </style>
 </head>
 <body>
 <div id="view"></div>
 <div id="boot">Das Spiel lädt. Bleibt dieser Hinweis stehen, öffne die Datei in Chrome oder Safari (nicht in der Dateivorschau) und prüfe die Internetverbindung.</div>
-<div id="top1"><button id="c0" class="on">Bauen</button><button id="c1">Fahrt 1P</button><button id="c3">Fahrt 3P</button></div>
-<div id="hud"><div id="spd">0</div><p>km/h</p><canvas id="gm" width="110" height="110"></canvas><p id="gtxt"></p><p id="htxt"></p><button id="stop">Neu starten</button></div>
+<div id="top1"><button id="menu">Menü</button><span id="title"></span><button id="c1">Testfahrt</button><button id="c0">Zurück zum Bauen</button><button id="c3" hidden></button></div>
+<div id="mission"><span></span><button aria-label="Mission abbrechen">Abbrechen</button></div>
+<button id="top">Draufsicht</button>
+<div id="hud"><div><div id="spd">0</div><p>km/h</p></div><div><p id="gtxt"></p><p id="htxt"></p></div><canvas id="gm" width="110" height="110"></canvas></div>
 <div id="msg"></div>
+<div id="film"><canvas id="filmc" width="1280" height="720"></canvas><div><button id="filmsave">Trailer speichern</button><button id="filmclose">Abbrechen</button></div></div>
 <div id="start"><div>
-<h1>Gleiswerk</h1><p>Bau deine Achterbahn und fahr sie selbst.</p>
-<svg viewBox="0 0 320 130" aria-hidden="true" fill="none" stroke-linecap="round">
+<h1 aria-label="Achterbahn Sim"><canvas id="logo" width="760" height="300"></canvas></h1>
+<div class="view show" data-v="home"><svg viewBox="0 0 320 130" aria-hidden="true" fill="none" stroke-linecap="round">
 <path d="M28 118V92M80 118V34M250 118V88M295 118V100" stroke="#a7c1d8" stroke-width="4"/>
 <path d="M5 100C40 100 55 22 90 22S125 112 165 112C215 112 215 42 185 42S155 112 205 112C240 112 240 80 265 80S290 102 315 100" stroke="#ff5d4a" stroke-width="7"/>
 <path d="M62 37l17-13" stroke="#ffc53d" stroke-width="15"/></svg>
-<div class="two" id="startTypes"></div>
-<button id="go">Demobahn starten</button>
-<div class="two"><button id="fresh">Neue Strecke</button><button id="cont">Gespeicherte laden</button></div>
+<button class="big" data-go="new">Neue Bahn bauen</button><button data-go="lib">Fertige Bahnen fahren</button><button data-go="goals">Missionen</button><button id="cont">Gespeicherte Bahn laden</button></div>
+<div class="view" data-v="new"><h2>Neue Bahn</h2><input class="tname" type="text" maxlength="24" placeholder="Name deiner Bahn" aria-label="Name deiner Bahn"><p>Welche Bahnart?</p><div class="two" id="startTypes"></div><button class="big" id="fresh">Los bauen</button><button data-go="home">Zurück</button></div>
+<div class="view" data-v="lib"><h2>Fertige Bahnen</h2><div class="two lib"></div><button data-go="home">Zurück</button></div>
+<div class="view" data-v="goals"><h2>Missionen</h2><p>Baue eine eigene Bahn, die das Ziel erfüllt, und fahr eine volle Runde.</p><div class="two" id="goals"></div><button data-go="home">Zurück</button></div>
 </div></div>
 <div id="dock">
-<div id="drawbar"><label>Höhe <input type="range" id="th" min="1" max="40" value="3"><span id="thv">3 m</span></label><button id="undo">Zurück</button><button id="top">Draufsicht</button></div>
+<div id="pad"><button data-m="f">Vor</button><button data-m="u">Hoch</button><button data-m="l">Links</button><button data-m="r">Rechts</button><button data-m="b">Zurück</button><button data-m="d">Runter</button></div>
+<div id="cambar"></div>
+<div id="ridebar"><button id="nolimit">No Limit</button><button class="fxb"></button><button id="stop">Neu starten</button></div>
 <div id="sheet">
-<div id="tabs"><button data-t="add">Teile</button><button data-t="edit">Ändern</button><button data-t="kinds">Bahnart</button><button data-t="file">Strecke</button></div>
-<div class="page" id="p-add"><div class="grid" id="parts"></div></div>
-<div class="page" id="p-edit"><div class="nav"><button id="prevP">&lt;</button><h2 id="selName"></h2><button id="nextP">&gt;</button></div><div id="editor"></div><div class="grid"><button id="del">Teil löschen</button><button id="dup">Teil kopieren</button></div></div>
-<div class="page" id="p-kinds"><div class="grid" id="types"></div></div>
-<div class="page" id="p-file"><div class="grid"><button id="close"></button><button id="clear">Neu anfangen</button><button id="save">Speichern</button><button id="load">Laden</button><button id="menu">Startbildschirm</button><button id="thumb">Thumbnail speichern</button></div><p id="stats" style="margin-top:8px;color:var(--mute)"></p></div>
+<div id="tabs"><button data-t="add">Bauen</button><button data-t="edit">Teil ändern</button><button data-t="file">Meine Bahn</button></div>
+<div class="page" id="p-add"><p class="hint">Ziehe den grünen Punkt zum Ziel oder tippe ein Teil an.</p>
+<div id="drawbar"><label>Zielhöhe <input type="range" id="th" min="1" max="40" value="3"><span id="thv">3 m</span></label><button id="undo">Rückgängig</button></div><div class="grid" id="parts"></div></div>
+<div class="page" id="p-edit"><div class="nav"><button id="prevP" aria-label="Voriges Teil">&lt;</button><h2 id="selName"></h2><button id="nextP" aria-label="Nächstes Teil">&gt;</button></div><div id="editor"></div><div class="grid"><button id="dup">Teil kopieren</button><button id="del">Teil löschen</button></div></div>
+<div class="page" id="p-file"><input class="tname" type="text" maxlength="24" placeholder="Name deiner Bahn" aria-label="Name deiner Bahn"><p id="stats" class="hint"></p>
+<h3>Bahnart</h3><div class="grid" id="types"></div>
+<h3>Strecke</h3><div class="grid"><button id="close"></button><button id="save">Speichern</button><button id="load">Laden</button><button id="clear">Alles löschen</button></div>
+<h3>Teilen</h3><div class="grid"><button id="thumb">Thumbnail speichern</button><button id="trailer">Trailer erstellen</button></div></div>
 </div>
 <canvas id="profile"></canvas>
 </div>
@@ -77,7 +122,7 @@ const $=s=>document.querySelector(s),V=(x,y,z)=>new THREE.Vector3(x,y,z),D=Math.
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t);
 
 /* Bauteile: jedes startet dort, wo das vorige endet */
-const P=(n,o)=>Object.assign({n,len:20,turn:0,dy:0,bump:0,bank:0,kind:'track',shape:'',r:6,speed:100},o);
+const P=(n,o)=>Object.assign({n,len:20,turn:0,dy:0,bump:0,bank:0,kind:'track',shape:'',r:6,speed:100,power:2.5},o);
 const PRESETS=[
  P('Gerade'),P('Linkskurve',{turn:-90,bank:-45}),P('Rechtskurve',{turn:90,bank:45}),
  P('Lifthügel',{len:40,dy:20,kind:'lift'}),P('Abfahrt',{len:30,dy:-18}),P('Kuppe',{len:24,bump:5}),
@@ -86,9 +131,40 @@ const PRESETS=[
 const demo=()=>[P('Station',{len:16,kind:'station'}),P('Lifthügel',{len:40,dy:22,kind:'lift'}),
  P('Rechtskurve',{len:40,turn:180,bank:40}),P('Abfahrt',{len:30,dy:-22}),P('Looping',{shape:'loop'}),
  P('Kuppe',{len:30,bump:5}),P('Rechtskurve',{len:35,turn:180,bank:65})];
+/* Fertige Bahnen */
+const st=()=>P('Station',{len:16,kind:'station'}),lift=(len,dy)=>P('Lifthügel',{len,dy,kind:'lift'}),
+ mag=(len,speed,dy=0)=>P('Magnetschiene',{len,speed,dy,kind:'lsm'}),go=(len,dy=0,bump=0)=>P(bump?'Kuppe':'Gerade',{len,dy,bump}),
+ cur=(len,turn,bank,dy=0)=>P(turn>0?'Rechtskurve':'Linkskurve',{len,turn,bank,dy}),loopP=r=>P('Looping',{shape:'loop',r}),roll=()=>P('Schraube',{len:30,shape:'roll',r:2});
+const has=f=>parts.some(f),noMag=()=>!has(c=>c.kind==='lsm');
+const GOALS=[
+ ['Erste Runde','Fahre eine geschlossene Strecke zu Ende.',()=>true],
+ ['Tempojäger','Erreiche 100 km/h.',x=>x.v>=100],
+ ['Kopfüber','Baue einen Looping und bleib unter 6 g.',x=>has(c=>c.shape==='loop')&&x.g<=6],
+ ['Familienfreundlich','Mindestens 150 m, höchstens 3,5 g.',x=>x.len>=150&&x.g<=3.5],
+ ['Nur Schwerkraft','80 km/h ohne Magnet und Boost.',x=>x.v>=80&&noMag()&&!has(c=>c.kind==='boost')],
+ ['Schwerelos','Erreiche -1 g Airtime und höchstens 6 g.',x=>x.low<=-1&&x.g<=6],
+ ['Holzklassiker','Holzbahn mit 250 m Länge.',x=>type==='wood'&&x.len>=250],
+ ['Meisterwerk','Looping, Schraube, 90 km/h und höchstens 5,5 g.',x=>has(c=>c.shape==='loop')&&has(c=>c.shape==='roll')&&x.v>=90&&x.g<=5.5]];
+let goal=null,minG=1,won=[];try{won=JSON.parse(localStorage.getItem('achterbahn-ziele'))||[]}catch(e){}
+function drawGoals(){$('#goals').innerHTML='';GOALS.forEach(([n,d],i)=>{const b=document.createElement('button');b.className=goal===i?'on':'';b.innerHTML=`${n}<br><small>${won.includes(i)?'Geschafft':d}</small>`;
+ b.onclick=()=>{$('#clear').click();goal=i;drawGoals();leave();say('Los: '+n)};$('#goals').appendChild(b)});
+ const m=$('#mission');m.style.display=goal===null?'none':'flex';if(goal!==null)m.firstChild.textContent=GOALS[goal][0]+': '+GOALS[goal][1]}
+function judge(){if(goal===null||!closed)return;const x={v:Math.round(maxV*3.6),g:maxG,low:minG,len:total},[n,d,ok]=GOALS[goal];
+ if(!ok(x))return say(`${n} noch nicht geschafft: ${d} (${x.v} km/h, ${x.g.toFixed(1)} g, ${x.len.toFixed(0)} m)`);
+ if(!won.includes(goal))won.push(goal);try{localStorage.setItem('achterbahn-ziele',JSON.stringify(won))}catch(e){}
+ goal=null;drawGoals();say(`Mission geschafft: ${n} (${won.length} von ${GOALS.length})`)}
+const LIB=[
+ {n:'Klassiker',type:'steel',p:()=>demo()},
+ {n:'Holzdonner',type:'wood',p:()=>[st(),lift(40,22),cur(40,180,45,-4),go(32,-18),go(26,0,4),go(24,0,3),cur(36,180,55)]},
+ {n:'Raketenstart',type:'steel',p:()=>[st(),mag(40,100),go(45,20),cur(44,180,55),go(45,-20),loopP(9),Object.assign(roll(),{len:60,r:1}),cur(44,180,65)]},
+ {n:'Himmelsflug',type:'hang',p:()=>[st(),lift(40,21),cur(42,180,45),go(38,-20),loopP(6),go(24,0,3),cur(40,180,60)]},
+ {n:'Eiskanal',type:'bob',p:()=>[st(),lift(44,25),cur(40,180,50,-5),cur(24,-60,-40,-4),cur(24,60,40,-4),cur(24,60,40,-4),cur(24,-60,-40,-4),cur(30,90,50,-4),cur(30,90,50)]},
+ {n:'Gigant',type:'steel',p:()=>[st(),lift(60,32),cur(48,180,45,-2),go(55,-29),go(55,0,8),go(45,0,5),cur(55,180,65),go(28,0,2)]},
+ {n:'Wirbelsturm',type:'steel',p:()=>[st(),lift(44,24),cur(36,180,45),go(42,-23),roll(),loopP(6.5),cur(34,180,65,6),cur(34,180,65,-6),cur(34,180,60)]},
+ {n:'Kindercoaster',type:'steel',p:()=>[st(),lift(22,7),cur(32,180,30,-1),go(16,-5),go(14,0,2),go(14,0,1.5),cur(32,180,30)]}];
 const TYPES={steel:{n:'Stahlbahn',mu:.015,k:.0006,eye:1.6},wood:{n:'Holzbahn',mu:.025,k:.0007,eye:1.6},
  hang:{n:'Hängebahn',mu:.018,k:.0008,eye:-1.15},bob:{n:'Bobbahn',mu:.02,k:.0005,eye:1.2}};
-let type='steel',swing=0,swingV=0,dirty=false,tab='add',endState,drawing=null,parts=demo(),closed=true,sel=1,S=[],total=0;
+let type='steel',swing=0,swingV=0,tname='',dirty=false,tab='add',endState,drawing=null,parts=demo(),closed=true,sel=1,S=[],total=0;
 
 function build(){
  S=[];let pos=V(0,3,0),h=0,roll=0,s=0,last=null;
@@ -130,7 +206,7 @@ function build(){
  }
  total=s;
  S.forEach((q,k)=>{q.t=S[Math.min(k+1,S.length-1)].p.clone().sub(S[Math.max(k-1,0)].p).normalize()});
- draw3d();drawProfile();
+ plant();draw3d();drawProfile();
  const ys=S.map(q=>q.p.y),min=Math.min(...ys);
  $('#stats').textContent=`Länge ${total.toFixed(0)} m, höchster Punkt ${Math.max(...ys).toFixed(0)} m, ${closed?'geschlossen':'offen'}.${min<(type==='hang'?2.8:.5)?' Achtung: Ein Teil liegt im Boden. Ändere die Höhe.':''}`;
 }
@@ -151,11 +227,26 @@ Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,far:300
 const mat=c=>new THREE.MeshLambertMaterial({color:c});
 const mesh=(g,m,par=scene)=>{const x=new THREE.Mesh(g,m);x.castShadow=true;par.add(x);return x};
 const ground=mesh(new THREE.PlaneGeometry(1200,1200),mat(0x6fae4e));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;ground.castShadow=false;
-for(let i=0;i<220;i++){const a=i*2.4,r=75+(i*37%180),g=new THREE.Group();
- mesh(new THREE.ConeGeometry(2+i%3*.5,6+i%5,7),mat(i%4?0x2f7d46:0x4c9a4a),g).position.y=5;
- mesh(new THREE.CylinderGeometry(.4,.5,3,6),mat(0x7a5233),g).position.y=1.5;
- g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);scene.add(g)}
-
+/* Bäume: Tannen und Laubbäume, zufällig verteilt, mit Abstand zum Gleis */
+let seed=7;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const TREES=Array.from({length:520},(_,i)=>{const a=rand()*Math.PI*2,r=18+Math.sqrt(rand())*220;return{x:18+Math.cos(a)*r,z:8+Math.sin(a)*r,h:.7+rand()*.7,leaf:rand()<.35}});
+let forest=new THREE.Group();scene.add(forest);
+function plant(){
+ forest.traverse(o=>{if(o.geometry)o.geometry.dispose()});scene.remove(forest);forest=new THREE.Group();scene.add(forest);
+ const near=S.filter((q,k)=>k%4===0).map(q=>q.p);
+ const free=TREES.filter(t=>!(t.x>-8&&t.x<24&&Math.abs(t.z)<14)&&!near.some(p=>(p.x-t.x)**2+(p.z-t.z)**2<49));
+ const layer=(list,geo,color,y,dx=0)=>{const im=new THREE.InstancedMesh(geo,mat(color),list.length),m=new THREE.Matrix4();
+  list.forEach((t,k)=>{m.makeScale(t.h,t.h,t.h).setPosition(t.x+dx*t.h,y*t.h,t.z);im.setMatrixAt(k,m)});im.castShadow=true;forest.add(im)};
+ const pine=free.filter(t=>!t.leaf),leaf=free.filter(t=>t.leaf);
+ layer(pine,new THREE.CylinderGeometry(.3,.45,2.4,7),0x6b4a30,1.2);
+ layer(pine,new THREE.ConeGeometry(2.6,3.8,9),0x1f5c38,3.6);
+ layer(pine,new THREE.ConeGeometry(2.05,3.3,9),0x2a7044,5.4);
+ layer(pine,new THREE.ConeGeometry(1.4,2.8,9),0x368552,7.1);
+ layer(leaf,new THREE.CylinderGeometry(.3,.5,4,7),0x76533a,2);
+ layer(leaf,new THREE.IcosahedronGeometry(2.3,1),0x4c9140,5);
+ layer(leaf,new THREE.IcosahedronGeometry(1.7,1),0x5fa84a,4.4,1.4);
+ layer(leaf,new THREE.IcosahedronGeometry(1.6,1),0x3f8038,4.7,-1.4);
+}
 let trackG=new THREE.Group();scene.add(trackG);
 const side=q=>q.t.clone().cross(q.up).normalize();
 function tube(pts,off,lift,rad,color){
@@ -216,7 +307,7 @@ function station(hang,bob){
  box(15.6,.2,.3,0xffc53d,8,8.55,0);[1.2,8,14.8].forEach(x=>box(.18,.18,edge*2+4.6,0x163a5c,x,7.55,0));
  if(hang)[3,8,13].forEach(x=>box(.16,3.9,.16,0x163a5c,x,5.6,0));
  box(1.8,1.3,1.4,0x1466b8,14,top+.65,edge+1.5);box(1.9,.5,1.5,0x9fd8f5,14,top+1.55,edge+1.5);box(2.1,.15,1.7,0xffc53d,14,top+1.9,edge+1.5);
- const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#102a43';x.fillRect(0,0,512,96);x.fillStyle='#ffc53d';x.font='bold 68px sans-serif';x.textAlign='center';x.fillText('GLEISWERK',256,72);
+ const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#102a43';x.fillRect(0,0,512,96);x.fillStyle='#ffc53d';x.font='bold 68px sans-serif';x.textAlign='center';x.fillText(tname||'Achterbahn Sim',256,72,490);
  const sm=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide});
  const sign=mesh(new THREE.PlaneGeometry(6,1.1),sm,trackG);sign.position.set(8,6.9,edge+2.45);
 }
@@ -284,20 +375,23 @@ function buildCars(){
 /* Physik */
 let mode=0,pos=13,v=0,acc=0,time=0,done=false,left=false,gv=1,gl=0,maxG=1,maxV=0,note='';
 const say=t=>{const m=$('#msg');m.textContent=t;m.style.display=t?'block':'none'};
-function reset(){pos=Math.min(13,total);v=0;time=0;done=false;left=false;maxG=1;maxV=0;gv=1;gl=0;say('')}
+function reset(){pos=Math.min(13,total);v=0;time=0;done=false;left=false;minG=1;maxG=1;maxV=0;gv=1;gl=0;say('')}
+let noLimit=false,boostT=0;
+const thrust=dt=>{boostT+=dt;return 1+3*boostT*boostT};
 function step(dt){
  if(done)return;
  let slope=0;for(let i=0;i<CARS;i++)slope+=at(pos-i*GAP).t.y/CARS;
  const q=at(pos-(CARS-1)*GAP/2),front=at(pos),dir=Math.sign(v);
- let a=-G*slope-dir*(TYPES[type].mu*G*Math.sqrt(1-slope*slope)+TYPES[type].k*v*v);
- if(front.kind==='station'&&!left){if(v<4)a=2}
- if(q.kind==='lift'&&v<4)a=v<0?30:3;
- if(q.kind==='boost'&&v<28)a+=12;
- if(q.kind==='lsm'){const c=parts[q.i];if(c&&v<c.speed/3.6)a+=14}
- if(q.kind==='brake'&&v>6)a-=10;
+ let a=-G*slope-dir*(TYPES[type].mu*G*Math.sqrt(1-slope*slope)+(noLimit?0:TYPES[type].k*v*v));
+ if(front.kind==='station'&&!left){if(v<8)a=5}
+ if(q.kind==='lift'&&v<8)a=v<0?30:7;
+ if(q.kind==='boost')a+=noLimit?22*thrust(dt):22+TYPES[type].k*v*v;
+ if(q.kind==='lsm'){const c=parts[q.i];if(c&&(noLimit||v<c.speed/3.6))a+=(c.power||2.5)*G*(noLimit?thrust(dt):1)+(noLimit?0:TYPES[type].k*v*v)}
+ if(q.kind==='brake'&&v>6&&!noLimit)a-=10;
+ if(noLimit){left=false;time=0;if(closed&&pos>=total)pos%=total}
  v+=a*dt;pos+=v*dt;acc=a;time+=dt;
  if(front.kind!=='station')left=true;
- if(closed&&left&&pos>total+4){a=-12;v=Math.max(0,v-12*dt);if(pos>total+12||v<.2){done=true;v=0;say(`Runde geschafft. Spitze ${(maxV*3.6).toFixed(0)} km/h, maximal ${maxG.toFixed(1)} g`)}}
+ if(closed&&left&&pos>total+4){a=-12;v=Math.max(0,v-12*dt);if(pos>total+12||v<.2){done=true;v=0;say(`Runde geschafft. Spitze ${(maxV*3.6).toFixed(0)} km/h, maximal ${maxG.toFixed(1)} g`);if(!film)judge()}}
  if(!closed&&pos>=total){done=true;v=0;say('Gleisende erreicht. Schließe die Strecke oder baue weiter.')}
  if(pos<1&&v<0){pos=1;v=0;left=false}
  if(time>150&&!done){done=true;v=0;say('Der Zug ist stecken geblieben. Mehr Gefälle, ein Lift oder Boost hilft.')}
@@ -306,12 +400,13 @@ function forces(dt){
  const q=at(pos-CARS*GAP/4),a=at(pos-CARS*GAP/4-.8),b=at(pos-CARS*GAP/4+.8);
  const f=b.t.sub(a.t).multiplyScalar(v*v/1.6);f.y+=G;
  const k=Math.min(1,dt*10);gv+=(f.dot(q.up)/G-gv)*k;gl+=(f.dot(side(q))/G-gl)*k;
- maxG=Math.max(maxG,gv);maxV=Math.max(maxV,Math.abs(v));
- if(!done)say(gv>5?'Sehr hohe g-Kräfte: Radius vergrößern':gv<-1.5?'Starke Airtime: Kuppe abflachen':'');
+ if(!noLimit){maxG=Math.max(maxG,gv);minG=Math.min(minG,gv);maxV=Math.max(maxV,Math.abs(v))}
+ if(!done&&!noLimit)say(gv>5?'Sehr hohe g-Kräfte: Radius vergrößern':gv<-1.5?'Starke Airtime: Kuppe abflachen':'');
 }
 function hud(){
  $('#spd').textContent=Math.round(Math.abs(v)*3.6);
  $('#gtxt').textContent=`${gv.toFixed(1)} g vertikal, ${Math.abs(gl).toFixed(1)} g seitlich`;
+ if(noLimit)$('#gtxt').textContent=`Schub ${Math.max(0,Math.round(acc/G))} g`;
  $('#htxt').textContent=`Höhe ${at(pos).p.y.toFixed(0)} m, ${time.toFixed(0)} s`;
  const c=$('#gm').getContext('2d');c.clearRect(0,0,110,110);c.strokeStyle='#2c5780';c.lineWidth=2;
  [17,34,51].forEach(r=>{c.beginPath();c.arc(55,55,r,0,7);c.stroke()});
@@ -330,13 +425,13 @@ pc.onclick=e=>{const s=(e.offsetX-8)/(pc.clientWidth-16)*total,i=at(clamp(s,0,to
 /* Baukasten */
 function ui(){
  const c=parts[sel];$('#selName').textContent=`${c.n} (${sel+1} von ${parts.length})`;
- const sl=(k,l,a,b,st=1)=>`<div class="row">${l}<button data-s="-1" aria-label="${l} weniger">-</button><input type="range" data-k="${k}" aria-label="${l}" min="${a}" max="${b}" step="${st}" value="${c[k]}"><button data-s="1" aria-label="${l} mehr">+</button><span>${Math.round(c[k]*10)/10}</span></div>`;
+ const sl=(k,l,a,b,st=1)=>`<div class="row">${l}<button data-s="-1" aria-label="${l} weniger">-</button><input type="${b===null?'number':'range'}" inputmode="numeric" data-k="${k}" aria-label="${l}" min="${a}" ${b===null?'':`max="${b}"`} step="${b===null?'any':st}" value="${c[k]??2.5}"><button data-s="1" aria-label="${l} mehr">+</button><span>${Math.round(c[k]*10)/10}</span></div>`;
  $('#editor').innerHTML=c.kind==='station'?'<p style="margin:10px 0">Die Station ist der feste Startpunkt. Tippe auf ein anderes Teil.</p>':
   (c.shape==='loop'?sl('r','Größe',4,11,.5):c.shape==='roll'?sl('len','Länge',18,60)+sl('r','Radius',0,4,.5):
   sl('len','Länge',3,150)+sl('turn','Kurve',-270,270,5)+sl('dy','Anstieg',-30,30)+sl('bump','Kuppe',-8,12)+sl('bank','Neigung',-90,90,5));
- if(c.kind!=='station')$('#editor').insertAdjacentHTML('afterbegin',`<p style="margin:2px 0 4px">Schienentyp</p><div class="grid" style="margin:6px 0">${[['track','Freilauf'],['lift','Kettenlift'],['boost','Boost'],['lsm','Magnet'],['brake','Bremse']].map(([k,l])=>`<button data-kind="${k}" class="${c.kind===k?'on':''}">${l}</button>`).join('')}</div>`+(c.kind==='lsm'?sl('speed','Tempo',40,180,5):''));
+ if(c.kind!=='station')$('#editor').insertAdjacentHTML('afterbegin',`<p style="margin:2px 0 4px">Schienentyp</p><div class="grid" style="margin:6px 0">${[['track','Freilauf'],['lift','Kettenlift'],['boost','Boost'],['lsm','Magnet'],['brake','Bremse']].map(([k,l])=>`<button data-kind="${k}" class="${c.kind===k?'on':''}">${l}</button>`).join('')}</div>`+(c.kind==='lsm'?sl('speed','Tempo km/h',40,null,20)+sl('power','Kraft in g',1,null,1):''));
  $('#editor').querySelectorAll('.row').forEach(row=>{const i=row.querySelector('input'),set=()=>{c[i.dataset.k]=+i.value;row.lastChild.textContent=i.value;dirty=true};
-  i.oninput=set;row.querySelectorAll('button').forEach(b=>b.onclick=()=>{b.dataset.s>0?i.stepUp():i.stepDown();set()})});
+  i.oninput=set;row.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(i.type==='number')i.value=Math.max(+i.min,(+i.value||0)+b.dataset.s*(i.dataset.k==='speed'?20:1));else b.dataset.s>0?i.stepUp():i.stepDown();set()})});
  $('#editor').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{c.kind=b.dataset.kind;changed()});
 }
 const changed=()=>{ui();build();reset()};
@@ -346,18 +441,20 @@ $('#dup').onclick=()=>{if(sel){parts.splice(sel,0,{...parts[sel]});sel++;changed
 $('#close').onclick=()=>{closed=!closed;$('#close').textContent=closed?'Strecke öffnen':'Strecke schließen';changed()};
 $('#close').textContent='Strecke öffnen';
 $('#prevP').onclick=()=>{sel=(sel+parts.length-1)%parts.length;changed()};$('#nextP').onclick=()=>{sel=(sel+1)%parts.length;changed()};
-$('#clear').onclick=()=>{parts=[demo()[0]];sel=0;closed=false;$('#close').textContent='Strecke schließen';changed()};
-$('#save').onclick=()=>{try{localStorage.setItem('gleiswerk',JSON.stringify({parts,closed,type}));say('Strecke gespeichert')}catch(e){say('Speichern wird von diesem Browser blockiert')}};
-$('#load').onclick=()=>{try{const d=JSON.parse(localStorage.getItem('gleiswerk'));if(!d)return say('Noch nichts gespeichert');parts=d.parts.map(c=>({speed:100,...c}));closed=d.closed;setType(d.type);sel=0;$('#close').textContent=closed?'Strecke öffnen':'Strecke schließen';changed();say('Strecke geladen')}catch(e){say('Laden fehlgeschlagen')}};
+$('#clear').onclick=()=>{parts=[demo()[0]];sel=0;setName('');closed=false;$('#close').textContent='Strecke schließen';changed()};
+$('#save').onclick=()=>{try{localStorage.setItem('gleiswerk',JSON.stringify({parts,closed,type,name:tname}));say((tname||'Strecke')+' gespeichert')}catch(e){say('Speichern wird von diesem Browser blockiert')}};
+$('#load').onclick=()=>{try{const d=JSON.parse(localStorage.getItem('gleiswerk'));if(!d)return say('Noch nichts gespeichert');parts=d.parts.map(c=>({speed:100,...c}));closed=d.closed;setType(d.type);setName(d.name);sel=0;$('#close').textContent=closed?'Strecke öffnen':'Strecke schließen';changed();say((tname||'Strecke')+' geladen')}catch(e){say('Laden fehlgeschlagen')}};
 Object.entries(TYPES).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t.n;b.dataset.type=k;b.onclick=()=>{setType(k);changed()};$('#types').appendChild(b)});
 function showTab(t){tab=t;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('show',e.id==='p-'+t));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));frameView()}
-function frameView(){const w=innerWidth,h=innerHeight;mode?cam.clearViewOffset():cam.setViewOffset(w,h,0,$('#dock').offsetHeight/2,w,h)}
+function frameView(){const w=innerWidth,h=innerHeight;const side_=matchMedia('(orientation:landscape) and (max-height:520px),(min-width:900px)').matches;mode?cam.clearViewOffset():cam.setViewOffset(w,h,side_?-174:0,side_?0:$('#dock').offsetHeight/2,w,h)}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(tab===b.dataset.t?'':b.dataset.t));
 const setType=t=>{type=TYPES[t]?t:'steel';document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===type));swing=swingV=0;buildCars()};
-function setMode(m){mode=m;say('');[0,1,3].forEach(k=>$('#c'+k).classList.toggle('on',k===m));$('#hud').style.display=m?'block':'none';$('#sheet').style.display=$('#drawbar').style.display=m?'none':'';frameView();draw3d();if(m&&done)reset();if(!m){reset();drawProfile()}}
+function setMode(m){mode=m;say('');if(!m)setNoLimit(false);[0,1,3].forEach(k=>$('#c'+k).classList.toggle('on',k===m));$('#hud').style.display=m?'grid':'none';$('#ridebar').style.display=m?'grid':'none';$('#sheet').style.display=$('#drawbar').style.display=m?'none':'';$('#cambar').style.display=m?'flex':'none';document.body.classList.toggle('ride',!!m);$('#pad').style.display=m===4?'grid':'none';held.clear();if(m)cams();frameView();draw3d();if(m&&done)reset();if(!m){reset();drawProfile()}}
 [0,1,3].forEach(k=>$('#c'+k).onclick=()=>setMode(k));
-$('#stop').onclick=reset;
-addEventListener('keydown',e=>{if(['0','1','3'].includes(e.key))setMode(+e.key)});
+function setNoLimit(on){noLimit=on;boostT=0;$('#nolimit').classList.toggle('on',on);$('#nolimit').textContent=on?'No Limit an':'No Limit';if(!on)v=Math.min(v,30)}
+$('#nolimit').onclick=()=>{const on=!noLimit;if(!on){setNoLimit(false);reset()}else{setNoLimit(true);done=false;say(parts.some(c=>c.kind==='lsm'||c.kind==='boost')?'No Limit: Magnet- und Boost-Schienen schieben ohne Grenze':'Bau zuerst eine Magnet- oder Boost-Schiene ein')}};
+$('#stop').onclick=()=>{setNoLimit(false);reset()};
+addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&['0','1','3'].includes(e.key))setMode(+e.key)});
 
 /* Kamera: ziehen dreht, Rad oder zwei Finger zoomen, Rechtsziehen verschiebt */
 let yaw=.9,pitch=.55,dist=95,target=V(18,6,8),pinch=0;const ptr=new Map(),el=R.domElement;
@@ -393,6 +490,8 @@ el.onpointerup=el.onpointercancel=e=>{ptr.delete(e.pointerId);pinch=0;if(drawing
 const pan=(dx,dy)=>{const k=dist*.0015;target.x+=(-dx*Math.sin(yaw)-dy*Math.cos(yaw))*k;target.z+=(dx*Math.cos(yaw)-dy*Math.sin(yaw))*k};
 el.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;ptr.set(e.pointerId,e);
  if(drawing){if(drawing.id===e.pointerId)drawing.next=e;return}
+ if(mode===5)return;
+ if(mode===4){if(ptr.size>1){const[a,b]=[...ptr.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)fly((d-pinch)*.12,0,0);pinch=d}else{free.yaw+=dx*.005;free.pitch=clamp(free.pitch-dy*.005,-1.4,1.4)}return}
  if(ptr.size>1){const[a,b]=[...ptr.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)dist=clamp(dist*pinch/d,15,300);pinch=d;pan(dx/2,dy/2)}
  else if(e.buttons&2)pan(dx,dy);
  else{yaw+=dx*.006;pitch=clamp(pitch+dy*.005,.08,1.5)}};
@@ -400,18 +499,119 @@ $('#th').oninput=e=>{const y=+e.target.value;$('#thv').textContent=y+' m';const 
  if(c.drawn&&sel===parts.length-1){c.dy+=y-endState.p.y;if(c.kind==='track'||c.kind==='lift')c.kind=c.dy>c.len*.15?'lift':'track';changed()}};
 $('#undo').onclick=()=>{if(parts.length>1){parts.pop();sel=parts.length-1;closed=false;$('#close').textContent='Strecke schließen';changed()}};
 $('#top').onclick=()=>{const t=pitch<1.4;pitch=t?1.5:.55;$('#top').textContent=t?'Schrägansicht':'Draufsicht'};
-el.onwheel=e=>{dist=clamp(dist*(1+Math.sign(e.deltaY)*.1),15,300)};
+el.onwheel=e=>{if(mode===4)return fly(-Math.sign(e.deltaY)*3,0,0);dist=clamp(dist*(1+Math.sign(e.deltaY)*.1),15,300)};
 function resize(){R.setSize(innerWidth,innerHeight);frameView();cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(S.length)drawProfile()}
 addEventListener('resize',resize);
 
-let prev=0,shot=null;
-$('#thumb').onclick=()=>{const hi=S.reduce((a,q)=>q.p.y>a.p.y?q:a),low=S.filter(q=>q.s>hi.s&&q.s<hi.s+70).reduce((a,q)=>q.p.y<a.p.y?q:a,hi);shot={mode};pos=low.s;mode=3;draw3d()};
+let prev=0,shot=null,film=null,view=null;
+/* Nachbearbeitung: Bewegungsunschärfe, Leuchten, Farbsäume, Randabdunklung */
+const FRAG=`uniform sampler2D tex;uniform vec2 px;uniform float blur;varying vec2 vUv;
+void main(){vec2 d=vUv-vec2(.5,.52);float edge=smoothstep(.08,.65,length(d));vec3 c=vec3(0.);
+for(int i=0;i<16;i++){vec2 u=vUv-d*blur*edge*float(i)/16.;vec2 ca=d*edge*(.002+blur*.05);
+c+=vec3(texture2D(tex,u+ca).r,texture2D(tex,u).g,texture2D(tex,u-ca).b);}c/=16.;
+vec3 glow=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.785;glow+=max(texture2D(tex,vUv+vec2(cos(a),sin(a))*px*7.).rgb-.72,0.);}
+c+=glow*.12;c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.18);c=(c-.5)*1.08+.5;
+c*=1.-smoothstep(.4,.85,length(d))*(.3+blur);gl_FragColor=vec4(c,1.);}`;
+let fx=true;try{fx=localStorage.getItem('achterbahn-fx')!=='0'}catch(e){}
+const fxSize=new THREE.Vector2(),fxTarget=R.capabilities.isWebGL2?new THREE.WebGLMultisampleRenderTarget(4,4):new THREE.WebGLRenderTarget(4,4);
+const fxMat=new THREE.ShaderMaterial({uniforms:{tex:{value:fxTarget.texture},px:{value:new THREE.Vector2()},blur:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:FRAG,depthTest:false,depthWrite:false});
+const fxScene=new THREE.Scene(),fxCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),fxQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),fxMat);fxQuad.frustumCulled=false;fxScene.add(fxQuad);
+function renderFX(){
+ if(!fx||!(mode||film||shot)){R.setRenderTarget(null);R.render(scene,cam);return}
+ R.getDrawingBufferSize(fxSize);if(fxTarget.width!==fxSize.x||fxTarget.height!==fxSize.y)fxTarget.setSize(fxSize.x,fxSize.y);
+ const moving=mode===1||mode===3||shot||(film&&film.cut>0&&film.cut<5);
+ fxMat.uniforms.blur.value=moving?clamp((Math.abs(v)-6)/170,0,.22):0;fxMat.uniforms.px.value.set(1/fxSize.x,1/fxSize.y);
+ R.setRenderTarget(fxTarget);R.render(scene,cam);R.setRenderTarget(null);R.render(fxScene,fxCam);
+}
+const fxLabel=()=>document.querySelectorAll('.fxb').forEach(b=>b.textContent=fx?'Effekte an':'Effekte aus');
+document.querySelectorAll('.fxb').forEach(b=>b.onclick=()=>{fx=!fx;fxLabel();try{localStorage.setItem('achterbahn-fx',fx?'1':'0')}catch(e){}});fxLabel();
+const free={p:V(20,12,30),yaw:0,pitch:0},held=new Set();
+const aim=t=>{const d=t.clone().sub(free.p);free.yaw=Math.atan2(d.z,d.x);free.pitch=Math.atan2(d.y,Math.hypot(d.x,d.z))};
+const dirv=()=>V(Math.cos(free.yaw)*Math.cos(free.pitch),Math.sin(free.pitch),Math.sin(free.yaw)*Math.cos(free.pitch));
+function fly(f,side_,up){free.p.addScaledVector(dirv(),f).addScaledVector(V(-Math.sin(free.yaw),0,Math.cos(free.yaw)),side_).y+=up;free.p.y=Math.max(.8,free.p.y)}
+function fixedViews(){
+ const hi=S.reduce((a,q)=>q.p.y>a.p.y?q:a),low=S.filter(q=>q.s>hi.s&&q.s<hi.s+80).reduce((a,q)=>q.p.y<a.p.y?q:a,hi);
+ const beside=(q,d,y)=>{const f=V(-q.t.z,0,q.t.x).normalize(),p=q.p.clone().addScaledVector(f,d);p.y=Math.max(1.8,p.y+y);return p};
+ const mid=V(0,0,0);S.forEach(q=>mid.addScaledVector(q.p,1/S.length));const wide=Math.max(45,total*.22);
+ const list=[['Station',V(20,6,14)],['Gipfel',beside(hi,10,4)],['Abfahrt',beside(low,11,0)],['Übersicht',mid.clone().add(V(wide*.6,wide*.55,wide)),mid],['Von oben',mid.clone().add(V(0,wide*1.6,1)),mid]];
+ const l=S.find(q=>parts[q.i]&&parts[q.i].shape==='loop');if(l)list.splice(3,0,['Looping',beside(l,22,7)]);
+ return list.map(([n,p,look])=>({n,p,look}))}
+function cams(){
+ const bar=$('#cambar');bar.innerHTML='';
+ const add=(n,on,f)=>{const b=document.createElement('button');b.textContent=n;b.className=on?'on':'';b.onclick=()=>{f();cams()};bar.appendChild(b)};
+ add('Ich-Sicht',mode===1,()=>setMode(1));
+ add('Verfolger',mode===3,()=>setMode(3));
+ add('Freecam',mode===4,()=>{free.p.copy(at(pos).p).add(V(9,6,11));aim(at(pos).p);setMode(4)});
+ fixedViews().forEach(c=>add(c.n,mode===5&&view&&view.n===c.n,()=>{view=c;setMode(5)}));
+}
+const MOVES={f:[1,0,0],b:[-1,0,0],l:[0,-1,0],r:[0,1,0],u:[0,0,1],d:[0,0,-1]},KEYS={w:'f',s:'b',a:'l',d:'r',e:'u',q:'d'};
+document.querySelectorAll('#pad button').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);held.add(b.dataset.m)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held.delete(b.dataset.m);b.oncontextmenu=e=>e.preventDefault()});
+addEventListener('keydown',e=>{if(mode===4&&KEYS[e.key])held.add(KEYS[e.key])});addEventListener('keyup',e=>held.delete(KEYS[e.key]));addEventListener('blur',()=>held.clear());
+const CUTS=[0,3,7.5,10.5,14.5,17.5,20.5];
+function startFilm(){
+ if(!closed)return say('Schließe zuerst die Strecke');setNoLimit(false);
+ const c=$('#filmc'),f=film={t:0,cut:-1,ctx:c.getContext('2d'),chunks:[],back:mode};
+ const hi=S.reduce((a,q)=>q.p.y>a.p.y?q:a);f.hi=hi.s;f.topY=hi.p.y;f.low=S.filter(q=>q.s>hi.s&&q.s<hi.s+80).reduce((a,q)=>q.p.y<a.p.y?q:a,hi).s;
+ f.box=new THREE.Box3().setFromPoints(S.map(q=>q.p));f.top=Math.round(hi.p.y);f.len=Math.round(total);
+ f.speed=Math.round(Math.sqrt(2*G*Math.max(1,hi.p.y-at(f.low).p.y))*3.3);parts.forEach(p=>{if(p.kind==='lsm')f.speed=Math.max(f.speed,p.speed)});
+ reset();mode=3;draw3d();R.setPixelRatio(1);R.setSize(1280,720,false);cam.clearViewOffset();cam.aspect=16/9;cam.updateProjectionMatrix();
+ $('#film').style.display='flex';$('#filmsave').style.display='none';$('#filmclose').textContent='Abbrechen';
+ try{const type=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+  f.rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:6e6});f.rec.ondataavailable=e=>f.chunks.push(e.data);
+  f.rec.onstop=()=>{if(f.cancel)return;const url=URL.createObjectURL(new Blob(f.chunks,{type}));
+   $('#filmsave').style.display='inline-block';$('#filmsave').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=(tname||'achterbahn-sim')+'-trailer.'+(type.includes('mp4')?'mp4':'webm');a.click()}};
+  f.rec.start()}catch(e){say('Dieser Browser kann nur die Vorschau zeigen, nicht speichern')}
+}
+function stopFilm(){if(!film.ended){film.ended=true;if(film.rec)film.rec.stop();mode=film.back;R.setPixelRatio(Math.min(devicePixelRatio,2));resize();draw3d();reset();$('#filmclose').textContent='Schließen'}}
+function filmFrame(dt){
+ const f=film;f.t+=dt;let n=CUTS.findIndex((t,i)=>f.t>=t&&f.t<CUTS[i+1]);if(n<0)return stopFilm();
+ const sp=s_=>Math.max(9,Math.sqrt(1.8*G*Math.max(0,f.topY-at(s_).p.y)));
+ if(n!==f.cut){f.cut=n;done=false;time=0;left=true;const loopAt=S.find(q=>parts[q.i]&&parts[q.i].shape==='loop');
+  pos=[f.hi-20,f.hi-4,f.low-18,loopAt?loopAt.s-14:f.low-6,f.low+4,f.hi-10][n];v=n===0||n===5?7:n===1?6:sp(pos);
+  const e=at(f.low+6),flat=V(-e.t.z,0,e.t.x).normalize();f.eye=e.p.clone().addScaledVector(flat,9);f.eye.y=Math.max(2,f.eye.y+1)}
+ train.forEach(g=>g.children.forEach(c=>c.visible=!(n===3&&g===train[0]&&c.userData.r)));
+ const k=f.t-CUTS[n],mid=f.box.getCenter(V(0,0,0)),size=f.box.getSize(V(0,0,0)).length();cam.up.set(0,1,0);
+ if(n===0||n===5){const a=.9+f.t*.09,d=size*(n?.55:.7-k*.05);cam.position.set(mid.x+Math.cos(a)*d,mid.y+size*.22,mid.z+Math.sin(a)*d);cam.lookAt(mid)}
+ else if(n===1){const q=at(pos-11);cam.position.copy(q.p).add(V(0,4,0));cam.lookAt(at(pos).p)}
+ else if(n===2){cam.position.copy(f.eye);cam.lookAt(at(pos-3).p)}
+ else if(n===3){const u=V(0,1,0).applyQuaternion(train[0].quaternion);cam.position.copy(train[0].position).addScaledVector(u,TYPES[type].eye);cam.up.copy(u);cam.lookAt(cam.position.clone().addScaledVector(at(pos).t,10).addScaledVector(u,-1))}
+ else{const q=at(pos-3),fl=V(-q.t.z,0,q.t.x).normalize();cam.position.copy(q.p).addScaledVector(fl,7).add(V(0,2,0));cam.position.y=Math.max(1.8,cam.position.y);cam.lookAt(q.p)}
+ renderFX();
+ const x=f.ctx;x.drawImage(R.domElement,0,0,1280,720);x.textAlign='center';
+ const text=(t,y,size,color)=>{x.font=size+'px Anton,Impact,sans-serif';x.lineJoin='round';x.lineWidth=size/8;x.strokeStyle='#102a43';x.strokeText(t,640,y,1180);x.fillStyle=color;x.fillText(t,640,y,1180)};
+ x.fillStyle='#000';x.fillRect(0,0,1280,50);x.fillRect(0,670,1280,50);
+ const name=tname||'Meine Achterbahn';
+ if(n===0){text(name,360,110,'#ffc53d');text('Eine neue Attraktion',440,44,'#fff')}
+ if(n===1)text(f.top+' Meter hoch',620,72,'#fff');
+ if(n===2)text('Bis zu '+f.speed+' km/h',620,72,'#ffc53d');
+ if(n===3)text(f.len+' Meter Nervenkitzel',620,72,'#fff');
+ if(n===5){x.fillStyle='#102a43b0';x.fillRect(0,0,1280,720);text(name,330,120,'#ffc53d');text('Jetzt einsteigen',450,60,'#fff');text('Achterbahn Sim',620,36,'#ff5d4a')}
+ const fade=Math.max(0,1-k*4);if(fade){x.fillStyle=`rgba(0,0,0,${fade})`;x.fillRect(0,0,1280,720)}
+}
+$('#trailer').onclick=async()=>{try{await document.fonts.load('90px Anton')}catch(e){}startFilm()};
+$('#filmclose').onclick=()=>{if(!film.ended){film.cancel=true;stopFilm()}film=null;$('#film').style.display='none'};
+const setName=n=>{tname=String(n||'').slice(0,24);$('#title').textContent=tname;document.querySelectorAll('.tname').forEach(i=>i.value=tname)};
+document.querySelectorAll('.tname').forEach(i=>{i.oninput=()=>setName(i.value);i.onchange=()=>draw3d()});
+$('#thumb').onclick=async()=>{try{await document.fonts.load('190px Anton')}catch(e){}const hi=S.reduce((a,q)=>q.p.y>a.p.y?q:a),low=S.filter(q=>q.s>hi.s&&q.s<hi.s+70).reduce((a,q)=>q.p.y<a.p.y?q:a,hi);shot={mode};pos=low.s;mode=3;draw3d()};
+/* Eigener Schriftzug: Buchstaben als Linienzüge auf einem 4x6-Raster */
+function logo(x,text,cx,cy,h,max){
+ const G={A:'0,6 0,1.5 1.3,0 2.7,0 4,1.5 4,6;0,3.7 4,3.7',C:'4,1 3,0 1,0 0,1 0,5 1,6 3,6 4,5',H:'0,0 0,6;4,0 4,6;0,3 4,3',T:'0,0 4,0;2,0 2,6',E:'4,0 0,0 0,6 4,6;0,3 3,3',R:'0,6 0,0 3,0 4,1 4,2 3,3 0,3;2,3 4,6',B:'0,0 3,0 4,1 4,2 3,3 4,4 4,5 3,6 0,6 0,0;0,3 3,3',N:'0,6 0,0 4,6 4,0',S:'4,1 3,0 1,0 0,1 0,2 1,3 3,3 4,4 4,5 3,6 1,6 0,5',I:'0,0 0,6',M:'0,6 0,0 2,3 4,0 4,6'};
+ const wide=c=>c===' '?2.4:(c==='I'?0:4)+2.5,sum=[...text].reduce((a,c)=>a+wide(c),0)-2.5;
+ const u=Math.min(h/6,max/(sum+2.8));
+ x.save();x.translate(cx,cy);x.transform(1,0,-.2,1,.6*u,0);x.lineCap='round';x.lineJoin='round';
+ const g=x.createLinearGradient(0,-3*u,0,3*u);g.addColorStop(0,'#fffbe8');g.addColorStop(.45,'#ffd23f');g.addColorStop(1,'#ff6a2b');
+ [[.55*u,2.3*u,'#7a1020'],[0,2.3*u,'#0b1533'],[0,1.35*u,g],[0,.18*u,'#ffffffaa']].forEach(([off,lw,col])=>{let px=-sum*u/2;x.strokeStyle=col;x.lineWidth=lw;
+  [...text].forEach(c=>{(G[c]||'').split(';').filter(Boolean).forEach(line=>{x.beginPath();line.split(' ').forEach((p,i)=>{const[a,b]=p.split(',').map(Number);x[i?'lineTo':'moveTo'](px+a*u+off*.5,(b-3)*u+off)});x.stroke()});px+=wide(c)*u})});
+ x.restore();
+}
+{const x=$('#logo').getContext('2d');logo(x,'ACHTERBAHN',380,80,110,720);logo(x,'SIM',380,225,120,720)}
 function takeShot(){
  const q=at(pos+4);R.setPixelRatio(1);R.setSize(1600,1000,false);cam.clearViewOffset();cam.aspect=1.6;cam.updateProjectionMatrix();
- cam.position.copy(q.p).addScaledVector(side(q),4.5).add(V(0,2.2,0));cam.up.set(0,1,0);cam.lookAt(at(pos-3).p.add(V(0,1.5,0)));R.render(scene,cam);
+ cam.position.copy(q.p).addScaledVector(side(q),4.5).add(V(0,2.2,0));cam.up.set(0,1,0);cam.lookAt(at(pos-3).p.add(V(0,1.5,0)));renderFX();
  const c=document.createElement('canvas');c.width=1600;c.height=1000;const x=c.getContext('2d');x.drawImage(R.domElement,0,0,1600,1000);
- x.font='italic 800 190px "Barlow Condensed",sans-serif';x.lineJoin='round';x.lineWidth=26;x.strokeStyle='#102a43';x.strokeText('GLEISWERK',70,210);x.fillStyle='#ffc53d';x.fillText('GLEISWERK',70,210);
- const a=document.createElement('a');a.download='gleiswerk-thumbnail.png';a.href=c.toDataURL('image/png');a.click();
+ logo(x,'ACHTERBAHN SIM',800,150,190,1500);
+ if(tname){x.font='80px Anton,Impact,sans-serif';x.lineWidth=14;x.strokeText(tname,80,320,1400);x.fillStyle='#fff';x.fillText(tname,80,320,1400)}
+ const a=document.createElement('a');a.download=(tname||'achterbahn-sim')+'-thumbnail.png';a.href=c.toDataURL('image/png');a.click();
  mode=shot.mode;shot=null;R.setPixelRatio(Math.min(devicePixelRatio,2));resize();draw3d();reset();say('Thumbnail gespeichert');
 }const camPos=V(0,20,0);
 function loop(now){
@@ -419,7 +619,7 @@ function loop(now){
  if($('#start').style.display!=='none')yaw+=dt*.12;
  if(dirty){dirty=false;build();reset()}
  if(drawing&&drawing.next){drawTo(drawing.next);drawing.next=null}
- if(mode){for(let i=0;i<8;i++)step(dt/8);forces(dt)}
+ if(mode){const n=clamp(Math.ceil(Math.abs(v)*dt/2),8,500);for(let i=0;i<n;i++)step(dt/n);forces(dt)}
  const loose=type==='hang'||type==='bob',want=loose&&mode?clamp(Math.atan2(gl,Math.max(gv,.4)),-1.2,1.2):0;
  swingV+=((want-swing)*14-swingV*(type==='bob'?7:2.5))*dt;swing+=swingV*dt;
  train.forEach((g,i)=>{const q=at(pos-i*GAP),x0=side(q),up0=x0.clone().cross(q.t),up=up0.clone().multiplyScalar(Math.cos(swing)).addScaledVector(x0,Math.sin(swing)),x=q.t.clone().cross(up).normalize(),o=q.p.clone();
@@ -427,10 +627,14 @@ function loop(now){
   g.matrix.makeBasis(x,up,q.t.clone().negate()).setPosition(o);g.matrix.decompose(g.position,g.quaternion,g.scale);
   g.children.forEach(c=>c.visible=!(mode===1&&i===0&&c.userData.r))});
  if(mode===1){const q=at(pos+.2),u=V(0,1,0).applyQuaternion(train[0].quaternion);cam.position.copy(train[0].position).addScaledVector(u,TYPES[type].eye);cam.up.copy(u);cam.lookAt(cam.position.clone().addScaledVector(q.t,10))}
- else if(mode===3){const q=at(pos-4),want=q.p.clone().addScaledVector(q.t,-9).add(V(0,4,0)).addScaledVector(side(q),4);want.y=Math.max(1.5,want.y);camPos.lerp(want,1-Math.exp(-dt*4));cam.position.copy(camPos);cam.up.set(0,1,0);cam.lookAt(q.p)}
+ else if(mode===3){const q=at(pos-4),want=q.p.clone().addScaledVector(q.t,-9).add(V(0,4,0)).addScaledVector(side(q),4);want.y=Math.max(1.5,want.y);camPos.lerp(want,1-Math.exp(-dt*(4+Math.abs(v)/3)));if(camPos.distanceTo(want)>7)camPos.lerp(want,1-7/camPos.distanceTo(want));cam.position.copy(camPos);cam.up.set(0,1,0);cam.lookAt(q.p)}
+ else if(mode===4){held.forEach(m=>{const[f,l,u]=MOVES[m],k=18*dt;fly(f*k,l*k,u*k)});cam.up.set(0,1,0);cam.position.copy(free.p);cam.lookAt(free.p.clone().add(dirv()))}
+ else if(mode===5){cam.up.set(0,1,0);cam.position.copy(view.p);cam.lookAt(view.look||at(pos-3).p)}
  else{cam.up.set(0,1,0);cam.position.set(Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch),Math.sin(yaw)*Math.cos(pitch)).multiplyScalar(dist).add(target);cam.lookAt(target)}
  if(mode){hud();marker()}
- if(shot)takeShot();else R.render(scene,cam);
+ const fov=70+(mode===1||mode===3?Math.min(35,Math.abs(v)*.6):0);if(Math.abs(cam.fov-fov)>.1){cam.fov=fov;cam.updateProjectionMatrix()}
+ if(film&&!film.ended)filmFrame(dt);
+ else if(shot)takeShot();else renderFX();
  requestAnimationFrame(loop);
 }
 $('#hud').style.display='none';
@@ -441,10 +645,14 @@ Object.entries(TYPES).forEach(([k,t])=>{const b=document.createElement('button')
 const saved=()=>{try{return !!localStorage.getItem('gleiswerk')}catch(e){return false}};
 function openStart(){setMode(0);say('');$('#cont').disabled=!saved();$('#start').style.display='flex';document.body.classList.add('menu')}
 function leave(){document.body.classList.remove('menu');$('#start').style.display='none';showTab('add')}
-$('#go').onclick=()=>{parts=demo();sel=1;closed=true;$('#close').textContent='Strecke öffnen';changed();leave()};
-$('#fresh').onclick=()=>{$('#clear').click();leave();say('Ziehe den grünen Punkt zum Ziel')};
+$('#fresh').onclick=()=>{const n=tname;$('#clear').click();setName(n);draw3d();leave();say('Ziehe den grünen Punkt zum Ziel')};
 $('#cont').onclick=()=>{leave();$('#load').click()};
-$('#menu').onclick=openStart;openStart();
+LIB.forEach(t=>document.querySelectorAll('.lib').forEach(box=>{const b=document.createElement('button');b.textContent=t.n;
+ b.onclick=()=>{goal=null;drawGoals();parts=t.p();sel=1;closed=true;setType(t.type);setName(t.n);$('#close').textContent='Strecke öffnen';changed();leave();showTab('');say(t.n+': '+TYPES[t.type].n)};box.appendChild(b)}));
+drawGoals();const page=v=>document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show',e.dataset.v===v));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
+$('#mission button').onclick=()=>{goal=null;drawGoals()};
+$('#menu').onclick=()=>{page('home');openStart()};openStart();
 </script>
 </body>
 </html>
